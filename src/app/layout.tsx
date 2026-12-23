@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Poppins, Montserrat, JetBrains_Mono } from "next/font/google";
 import { AnimatedBackground } from "@/components/background/AnimatedBackground";
+import SmoothScroll from "@/components/SmoothScroll";
 import { ScrollDirectionProvider } from "@/components/motion/ScrollDirectionProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -85,6 +86,7 @@ export default function RootLayout({
       className={`${poppins.variable} ${montserrat.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
+        <SmoothScroll />
         <AnimatedBackground />
 
         <ScrollDirectionProvider>
