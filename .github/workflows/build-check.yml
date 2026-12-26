@@ -2,7 +2,9 @@ name: Build Check
 
 on:
   pull_request:
-    branches: ["main"]
+    branches: ["main", "develop"]
+  push:
+    branches: ["develop", "feature/*", "fix/*"]
   workflow_dispatch:
 
 permissions:

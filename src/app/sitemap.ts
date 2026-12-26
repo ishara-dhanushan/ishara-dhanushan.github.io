@@ -7,7 +7,8 @@ export const dynamic = "force-static";
 
 // Keep these dates accurate. Update only the page that received a significant
 // content, structured-data, or link change rather than changing every build.
-const HOME_LAST_MODIFIED = "2026-09-27";
+const HOME_LAST_MODIFIED = "2026-12-26";
+const RESEARCH_LAST_MODIFIED = "2026-12-26";
 
 const CASE_STUDY_LAST_MODIFIED: Record<string, string> = {
   constructpro: "2026-09-27",
@@ -45,5 +46,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     ...caseStudyRoutes,
+    {
+      url: `${siteUrl}/research`,
+      lastModified: RESEARCH_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 }

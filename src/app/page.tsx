@@ -7,6 +7,7 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { EducationSection } from "@/components/sections/EducationSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { ResearchSection } from "@/components/sections/ResearchSection";
 import { TechStackSection } from "@/components/sections/TechStackSection";
 import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
 import { CredentialsSection } from "@/components/sections/CredentialsSection";
@@ -16,7 +17,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 const title = "Ishara Dhanushan | Software Engineer & Full-Stack Developer";
 
 const description =
-  "Ishara Dhanushan's software engineering portfolio, featuring full-stack applications, REST APIs, backend systems, and mobile projects.";
+  "Ishara Dhanushan's software engineering portfolio, featuring full-stack applications, REST APIs, backend systems, mobile projects, and AI-assisted CI/CD research.";
 
 export const metadata: Metadata = {
   title,
@@ -47,6 +48,7 @@ export default function HomePage() {
         <EducationSection />
         <ExperienceSection />
         <ProjectsSection />
+        <ResearchSection />
         <TechStackSection />
         <CapabilitiesSection />
         <CredentialsSection />
