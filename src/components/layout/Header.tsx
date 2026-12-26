@@ -31,6 +31,10 @@ const navLinks = [
     label: "Projects",
   },
   {
+    id: "research",
+    label: "Research",
+  },
+  {
     id: "tech-stack",
     label: "Tech Stack",
   },
@@ -238,7 +242,7 @@ export function Header() {
           {profile.initials}
         </button>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-3 md:flex lg:gap-6">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
 
