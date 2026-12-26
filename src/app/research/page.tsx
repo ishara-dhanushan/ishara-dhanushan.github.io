@@ -43,7 +43,7 @@ export default function ResearchPage() {
         links={{ github: cloudTune.repository }}
         focus={[
           "Developed the CloudTune A/B/C evaluation system.",
-          "Investigated 25 CI optimization patterns with RAG.",
+          "Explored 25 CI optimization patterns during development; the final study used 16 literature-derived patterns.",
           "Developed CloudHeal model-comparison and evaluation tooling.",
           "Coordinated research planning, experiments and thesis preparation.",
         ]}
@@ -63,11 +63,14 @@ export default function ResearchPage() {
           </CaseStudyCard>
 
           <CaseStudyCard eyebrow="Primary research" title={cloudTune.name}>
-            Following feedback to demonstrate a clearer, measurable research
-            contribution, we shifted our focus to repository-aware CI workflow
-            optimization. I developed a comparative experiment pipeline to
-            evaluate a RAG-based approach against an existing optimizer and
-            unchanged workflows.
+            During CloudHeal&apos;s development, the publication of GHA-Repair
+            in 2026 introduced workflow repair and verification capabilities
+            that overlapped with our proposed approach, reducing its anticipated
+            research novelty. The scope of fully implementing and evaluating
+            CloudHeal within the remaining research period was also a
+            consideration. We therefore redirected our research towards
+            repository-aware CI workflow optimization using RAG and LLMs,
+            leading to the development of CloudTune.
           </CaseStudyCard>
         </div>
 
@@ -77,8 +80,10 @@ export default function ResearchPage() {
           ))}
         </div>
         <p className="mt-4 text-xs leading-5 text-muted-foreground">
-          These figures describe the evaluation scope, assignments and pattern
-          coverage, not the number of successful or faster workflows.
+          These figures describe the held-out dataset, my assignment and the
+          final literature-derived pattern set. Repository counts do not
+          represent successful or faster workflows; timing comparisons use the
+          retained complete paired subset.
         </p>
       </CaseStudySection>
 
@@ -180,11 +185,12 @@ export default function ResearchPage() {
             prevent rejected or inconclusive candidates from executing, but
             these checks are not a proof of functional equivalence.
           </CaseStudyCard>
-          <CaseStudyCard title="Full-pattern evaluation and reliability">
-            Extended evaluation coverage to all 25 research-defined optimization
-            patterns, with applicability checking, controlled scenarios and
-            regression tests. Addressed GitHub API response failures, workflow
-            trigger issues, OpenRouter failures and CUDA recovery.
+          <CaseStudyCard title="Pattern exploration and evaluation reliability">
+            Expanded development coverage to 25 optimization patterns, with
+            applicability checks, controlled scenarios and regression tests. The
+            final study used 16 literature-derived patterns in its RAG corpus.
+            Addressed GitHub API response failures, workflow trigger issues,
+            OpenRouter failures and CUDA recovery.
           </CaseStudyCard>
           <CaseStudyCard title="Experiment execution and analysis">
             Ran and monitored my assigned Member 01 batch of 1,000 repositories,
@@ -195,13 +201,15 @@ export default function ResearchPage() {
         </div>
 
         <p className="mt-6 text-sm leading-6 text-muted-foreground">
-          The team completed evaluation work across all four assigned batches.
-          The combined results and thesis statistics were prepared
-          collaboratively, with Ramitha contributing the consolidated summary
-          and statistical calculations. The detailed experimental results and
-          workflow execution-time savings are not included in the public
-          repository, which provides access to the research implementation and
-          evaluation framework only.
+          The team processed the evaluation assignments across all four
+          repository batches, recording completed, failed, rejected and
+          no-change outcomes. Timing comparisons used the retained complete
+          paired subset. The combined results and thesis statistics were
+          prepared collaboratively, with Ramitha contributing the consolidated
+          summary and statistical calculations. The detailed experimental
+          results and workflow execution-time savings are not included in the
+          public repository, which provides access to the research
+          implementation and evaluation framework only.
         </p>
 
         <div className="mt-6">
@@ -332,7 +340,7 @@ export default function ResearchPage() {
             {
               label: "September–November · Research refinement and CloudTune",
               detail:
-                "Contributed to core framework planning, reconsidered research differentiation, ran optimization-pattern experiments and developed the comparative CloudTune evaluation pipeline.",
+                "Contributed to core framework planning, reassessed CloudHeal's research novelty and scope following the publication of GHA-Repair, ran optimization-pattern experiments and developed the comparative CloudTune evaluation pipeline.",
             },
             {
               label: "November–December · Evaluation and thesis",

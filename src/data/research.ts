@@ -13,17 +13,19 @@ export const research = {
     {
       value: "4,000",
       label: "Repository evaluation dataset",
-      detail: "Four assigned batches evaluated across the research team.",
+      detail:
+        "Held-out assignments spanning four team batches, evaluated by the research team.",
     },
     {
       value: "1,000",
       label: "My assigned repository batch",
-      detail: "Member 01 evaluation, monitoring and result collection.",
+      detail: "Member 01 assignment, monitoring and result collection.",
     },
     {
-      value: "25",
+      value: "16",
       label: "CI optimization patterns",
-      detail: "Pattern coverage in the expanded RAG evaluation.",
+      detail:
+        "Final literature-derived pattern set; 25 patterns explored during development.",
     },
   ],
   cloudTune: {
@@ -32,7 +34,7 @@ export const research = {
     summary:
       "A retrieval-augmented generation (RAG) and LLM approach to reducing GitHub Actions workflow execution time while retaining required CI behavior.",
     contribution:
-      "I developed the A/B/C evaluation pipeline, expanded RAG pattern coverage, hardened validation and recovery, and completed my assigned repository batch.",
+      "I developed the A/B/C evaluation pipeline, expanded RAG pattern coverage, hardened validation and recovery, and processed my assigned repository batch.",
     stack: [
       "Python",
       "GitHub Actions",
