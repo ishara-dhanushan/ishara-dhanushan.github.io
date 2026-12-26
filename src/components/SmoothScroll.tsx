@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 
 // Scroll configuration
 const MAX_SPEED = 5000; // Maximum scrolling speed (pixels/second)
-const SMOOTHNESS = 100; // Responsiveness of scrolling
-const MAX_QUEUE = 50; // Maximum queued scroll distance (pixels)
+const SMOOTHNESS = 25; // Responsiveness of scrolling
+const MAX_QUEUE = 600; // Maximum additional queued scroll distance (pixels)
 
 // Check whether the event originates inside a separate scrollable area.
 function isNestedScrollable(target: EventTarget | null): boolean {
@@ -39,6 +39,7 @@ export default function SmoothScroll() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let targetY = window.scrollY;
+    let animatedY = targetY;
     let frameId: number | null = null;
     let previousTime: number | null = null;
 
@@ -54,6 +55,7 @@ export default function SmoothScroll() {
       frameId = null;
       previousTime = null;
       targetY = window.scrollY;
+      animatedY = targetY;
     };
 
     const animate = (time: number) => {
@@ -64,12 +66,13 @@ export default function SmoothScroll() {
 
       targetY = Math.max(0, Math.min(targetY, getMaxScroll()));
 
-      const currentY = window.scrollY;
-      const distance = targetY - currentY;
+      // Keep a fractional position so browser pixel rounding cannot stall easing.
+      animatedY = Math.max(0, Math.min(animatedY, getMaxScroll()));
+      const distance = targetY - animatedY;
 
       if (Math.abs(distance) < 0.5) {
-        frameId = null;
-        previousTime = null;
+        window.scrollTo({ top: targetY, behavior: "instant" });
+        cancelAnimation();
         return;
       }
 
@@ -82,8 +85,10 @@ export default function SmoothScroll() {
       const step =
         Math.sign(distance) * Math.min(Math.abs(distance) * easing, maxStep);
 
+      animatedY += step;
+
       window.scrollTo({
-        top: currentY + step,
+        top: animatedY,
         behavior: "instant",
       });
 
@@ -91,31 +96,41 @@ export default function SmoothScroll() {
     };
 
     const handleWheel = (event: WheelEvent) => {
+      // Read deltaMode first, then normalize line and page based wheel input.
+      const deltaMode = event.deltaMode;
+      const deltaX = event.deltaX;
+      const deltaY = event.deltaY;
+
       // Preserve zoom, horizontal scrolling and reduced-motion preferences.
       if (
         event.defaultPrevented ||
+        !event.cancelable ||
         event.ctrlKey ||
         event.metaKey ||
         event.shiftKey ||
         reducedMotion.matches ||
-        Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
+        Math.abs(deltaX) > Math.abs(deltaY) ||
         isNestedScrollable(event.target)
       ) {
+        cancelAnimation();
         return;
       }
 
-      if (getMaxScroll() <= 0 || event.deltaY === 0) {
+      if (getMaxScroll() <= 0 || deltaY === 0) {
         return;
       }
 
       const multiplier =
-        event.deltaMode === 1
-          ? 16
-          : event.deltaMode === 2
-            ? window.innerHeight
-            : 1;
+        deltaMode === 1 ? 16 : deltaMode === 2 ? window.innerHeight : 1;
 
-      const delta = event.deltaY * multiplier;
+      const delta = deltaY * multiplier;
+      const currentY = window.scrollY;
+
+      // Start from the live position after native scrolling or direction changes.
+      if (frameId === null || (targetY - currentY) * delta < 0) {
+        targetY = currentY;
+        animatedY = currentY;
+      }
 
       // Preserve native behavior at page boundaries.
       if (
@@ -130,13 +145,16 @@ export default function SmoothScroll() {
       event.preventDefault();
 
       // Prevent rapid wheel input from building up a long scrolling queue.
+      // Always allow at least the distance requested by the current wheel event.
+      const queueLimit = Math.max(MAX_QUEUE, Math.abs(delta));
+
       targetY = Math.max(
         0,
         Math.min(
           getMaxScroll(),
           Math.max(
-            window.scrollY - MAX_QUEUE,
-            Math.min(window.scrollY + MAX_QUEUE, targetY + delta)
+            currentY - queueLimit,
+            Math.min(currentY + queueLimit, targetY + delta)
           )
         )
       );
